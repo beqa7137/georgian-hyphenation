@@ -266,8 +266,9 @@ export default class GeorgianHyphenator {
   _prefixEnd(word) {
     if (NOT_PREFIXED.some(start => word.startsWith(start))) return -1;
     const isConsonant = letter => letter !== undefined && /[ა-ჺ]/.test(letter) && !this.vowels.includes(letter);
-    const preverb = PREVERBS.find(p => word.startsWith(p) && isConsonant(word[p.length]) && isConsonant(word[p.length + 1]));
-    return preverb ? preverb.length : -1;
+    // The longest prefix a word begins with is its prefix: გადმო-ხედა has none to break at, not the გა- inside it
+    const preverb = PREVERBS.find(p => word.startsWith(p));
+    return preverb && isConsonant(word[preverb.length]) && isConsonant(word[preverb.length + 1]) ? preverb.length : -1;
   }
 
   /**

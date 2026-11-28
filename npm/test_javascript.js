@@ -112,6 +112,7 @@ expectWords('a pair no Georgian word opens with does not open a syllable', [
 expectWords('after a verbal prefix the consonants open the next syllable', [
   ['შეყროლდეს', 'შე-ყროლ-დეს'],
   ['დაბნელებული', 'და-ბნე-ლე-ბუ-ლი'],
+  ['გადმოხედა', 'გად-მო-ხე-და'],
   ['გამორჩეული', 'გა-მო-რჩე-უ-ლი'],
   ['დარჩება', 'და-რჩე-ბა'],
 ]);

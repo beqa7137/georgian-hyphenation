@@ -319,10 +319,11 @@ class GeorgianHyphenator:
             return (at < len(word) and 'ა' <= word[at] <= 'ჺ'
                     and word[at] not in self.vowels)
 
-        for preverb in PREVERBS:
-            if (word.startswith(preverb) and is_consonant(len(preverb))
-                    and is_consonant(len(preverb) + 1)):
-                return len(preverb)
+        # The longest prefix a word begins with is its prefix: გადმო-ხედა has
+        # none to break at, not the გა- inside it
+        preverb = next((p for p in PREVERBS if word.startswith(p)), None)
+        if preverb and is_consonant(len(preverb)) and is_consonant(len(preverb) + 1):
+            return len(preverb)
         return -1
 
     def get_syllables(self, word: str) -> List[str]:
