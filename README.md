@@ -47,6 +47,9 @@ Georgian Hyphenation is a comprehensive, linguistically accurate library for aut
 - ✅ **Anti-orphan protection** (minimum 2 characters per syllable)
 - ✅ **Hiatus detection** (V-V splitting: გა-ა-ნა-ლი-ზა)
 - ✅ **Compound word preservation** (keeps hyphens in მაგ-რამ)
+- ✅ **True harmonic clusters never split** (მა-ცხო-ვა-რი, სი-ტყვა, ოთხ-შა-ბა-თი)
+- ✅ **Verbal prefixes** (შე-ყროლ-დეს, და-ბნე-ლე-ბუ-ლი) and **case endings** (სახლ-ში, მადლ-თა)
+- ✅ **Old Georgian** letters (ჱ ჲ ჳ ჴ ...) and the consonantal უ (ჩუენ-თა, ქუე-ყა-ნა)
 
 ### New in v2.2.7 (Python & JavaScript)
 
@@ -717,6 +720,12 @@ The algorithm applies Georgian phonological principles:
 | **V-CC-V** | Split between consonants | ბარბარე | ბარ-ბა-რე |
 | **V-XY-V** | Keep harmonic clusters | ასტრონომია | ას-ტრო-ნო-მი-ა |
 | **Compound** | Preserve existing hyphens | მაგ-რამ | მაგ-რამ |
+| **Harmonic cluster** | Never split; opens the syllable, or closes it before an obstruent | მაცხოვარი, ოთხშაბათი | მა-ცხო-ვა-რი, ოთხ-შა-ბა-თი |
+| **Verbal prefix** | The consonants after a prefix open the next syllable | შეყროლდეს | შე-ყროლ-დეს |
+| **Case ending** | An ending after a consonant parts from its stem | სახლში | სახლ-ში |
+| **Old Georgian უ** | After a consonant, უ stays with the next vowel | ქუეყანასა | ქუე-ყა-ნა-სა |
+
+The true harmonic clusters (ბღ დღ ძღ ჯღ, ფხ თხ ცხ ჩხ, პყ ტყ წყ ჭყ, ზღ ჟღ) are built in. The configurable list below is of pairs that open a syllable together.
 
 ### Harmonic Clusters (60 supported)
 ```

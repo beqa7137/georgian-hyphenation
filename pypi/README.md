@@ -484,6 +484,10 @@ The library uses a phonetic algorithm based on Georgian syllable structure:
 3. **Gemination Rules**: Splits double consonants (კკ → კ­კ)
 4. **Orphan Prevention**: Ensures minimum syllable length (2 characters by default)
 5. **Dictionary Lookup**: Checks exceptions first for accuracy
+6. **Harmonic Clusters**: ცხ, თხ, ტყ, წყ and the other stop + velar/uvular pairs are never split (მა-ცხო-ვა-რი, ოთხ-შა-ბა-თი)
+7. **Verbal Prefixes**: the consonants after გა-, და-, შე-, მო- ... open the next syllable (შე-ყროლ-დეს)
+8. **Case Endings**: -ში, -თა, -თან, -თვის, -გან ... part from a consonant stem (სახლ-ში)
+9. **Old Georgian**: ჱ ჲ ჳ ჴ ... belong to the word, and უ after a consonant stays with its vowel (ჩუენ-თა)
 
 ### Supported Harmonic Clusters:
 
