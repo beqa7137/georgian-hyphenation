@@ -109,6 +109,21 @@ expectWords('a pair no Georgian word opens with does not open a syllable', [
   ['ჯვარმა', 'ჯვარ-მა'],
 ]);
 
+expectWords('after a verbal prefix the consonants open the next syllable', [
+  ['შეყროლდეს', 'შე-ყროლ-დეს'],
+  ['დაბნელებული', 'და-ბნე-ლე-ბუ-ლი'],
+  ['გამორჩეული', 'გა-მო-რჩე-უ-ლი'],
+  ['დარჩება', 'და-რჩე-ბა'],
+]);
+
+expectWords('a prefix ending in a consonant, and the pronoun შენ, are not taken for one', [
+  ['განსაცდელთა', 'გან-საც-დელ-თა'],
+  ['წარმართნი', 'წარ-მარ-თნი'],
+  ['გარდაიცვალა', 'გარ-და-ი-ცვა-ლა'],
+  ['შემდეგ', 'შემ-დეგ'],
+  ['შენდამი', 'შენ-და-მი'],
+]);
+
 test('Old Georgian letters stay inside their word in running text', () => {
   const h = new GeorgianHyphenatorESM('-');
   assert.equal(h.hyphenateText('ღმრთისაჲთა'), 'ღმრთი-საჲ-თა');

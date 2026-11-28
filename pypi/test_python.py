@@ -266,6 +266,23 @@ def test_syllable_rules():
         ('მაცხოვარმა', 'მა-ცხო-ვარ-მა'),
         ('ჯვარმა', 'ჯვარ-მა'),
     ])
+    # After a verbal prefix the consonants open the next syllable
+    check_words([
+        ('შეყროლდეს', 'შე-ყროლ-დეს'),
+        ('დაბნელებული', 'და-ბნე-ლე-ბუ-ლი'),
+        ('გამორჩეული', 'გა-მო-რჩე-უ-ლი'),
+        ('დარჩება', 'და-რჩე-ბა'),
+    ])
+
+    # A prefix ending in a consonant, and the pronoun შენ, are not taken
+    # for one
+    check_words([
+        ('განსაცდელთა', 'გან-საც-დელ-თა'),
+        ('წარმართნი', 'წარ-მარ-თნი'),
+        ('გარდაიცვალა', 'გარ-და-ი-ცვა-ლა'),
+        ('შემდეგ', 'შემ-დეგ'),
+        ('შენდამი', 'შენ-და-მი'),
+    ])
     h = GeorgianHyphenator('-')
     assert h.hyphenate_text('ღმრთისაჲთა') == 'ღმრთი-საჲ-თა'
     assert h.is_georgian('ღმრთისაჲ')

@@ -18,6 +18,17 @@ const HARMONIC_PAIRS = new Set([
 ]);
 const SONORANTS = 'ვრლმნ';
 
+/**
+ * Verbal prefixes, longest first so გამო- is taken before გა-. After one,
+ * the consonants that follow open the next syllable (შე-ყროლ-დეს).
+ */
+const PREVERBS = [
+  'გარდა', 'გადმო', 'წარმო', 'გამო', 'შემო', 'წამო', 'ჩამო', 'აღმო', 'გადა', 'ამო', 'შთა',
+  'გა', 'და', 'შე', 'მო', 'მი', 'წა', 'ჩა'
+];
+/** Prefixes ending in a consonant, and the pronoun შენ, that would read as გა-, წა-, შე- */
+const NOT_PREFIXED = ['გან', 'გარ', 'წარ', 'შემ', 'შენ'];
+
 export default class GeorgianHyphenator {
   constructor(hyphenChar = '\u00AD', options = {}) {
     this.hyphenChar = hyphenChar;
@@ -157,6 +168,7 @@ export default class GeorgianHyphenator {
     if (vowelIndices.length < 2) return word;
 
     const insertPoints = [];
+    const prefixEnd = this._prefixEnd(word);
     for (let i = 0; i < vowelIndices.length - 1; i++) {
       const v1 = vowelIndices[i];
       const v2 = vowelIndices[i + 1];
@@ -173,7 +185,9 @@ export default class GeorgianHyphenator {
         continue;
       }
 
-      if (distance === 0 || distance === 1) {
+      if (v1 + 1 === prefixEnd) {
+        candidatePos = prefixEnd;
+      } else if (distance === 0 || distance === 1) {
         candidatePos = v1 + 1;
       } else {
         // Gemination check
@@ -221,6 +235,18 @@ export default class GeorgianHyphenator {
       result.splice(insertPoints[i], 0, this.hyphenChar);
     }
     return result.join('');
+  }
+
+  /**
+   * Where a verbal prefix ends before two consonants or more, or -1
+   * @param {string} word
+   * @returns {number}
+   */
+  _prefixEnd(word) {
+    if (NOT_PREFIXED.some(start => word.startsWith(start))) return -1;
+    const isConsonant = letter => letter !== undefined && /[ა-ჺ]/.test(letter) && !this.vowels.includes(letter);
+    const preverb = PREVERBS.find(p => word.startsWith(p) && isConsonant(word[p.length]) && isConsonant(word[p.length + 1]));
+    return preverb ? preverb.length : -1;
   }
 
   /**

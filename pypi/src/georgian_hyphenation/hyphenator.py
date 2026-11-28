@@ -35,6 +35,15 @@ HARMONIC_PAIRS = frozenset({
     'ზღ', 'ჟღ',
 })
 SONORANTS = 'ვრლმნ'
+# Verbal prefixes, longest first so გამო- is taken before გა-. After one,
+# the consonants that follow open the next syllable (შე-ყროლ-დეს).
+PREVERBS = (
+    'გარდა', 'გადმო', 'წარმო', 'გამო', 'შემო', 'წამო', 'ჩამო', 'აღმო', 'გადა',
+    'ამო', 'შთა', 'გა', 'და', 'შე', 'მო', 'მი', 'წა', 'ჩა',
+)
+# Prefixes ending in a consonant, and the pronoun შენ, that would read as
+# გა-, წა-, შე-
+NOT_PREFIXED = ('გან', 'გარ', 'წარ', 'შემ', 'შენ')
 
 
 class GeorgianHyphenator:
@@ -201,6 +210,7 @@ class GeorgianHyphenator:
             return word
         
         insert_points = []
+        prefix_end = self._prefix_end(word)
         
         # Analyze each vowel pair
         for i in range(len(vowel_indices) - 1):
@@ -220,7 +230,9 @@ class GeorgianHyphenator:
                     and word[v1 - 1] not in self.vowels):
                 continue
             
-            if distance == 0:
+            if v1 + 1 == prefix_end:
+                candidate_pos = prefix_end
+            elif distance == 0:
                 # V-V: Split between vowels
                 candidate_pos = v1 + 1
             elif distance == 1:
@@ -279,6 +291,21 @@ class GeorgianHyphenator:
         
         return ''.join(result)
     
+    def _prefix_end(self, word: str) -> int:
+        """Where a verbal prefix ends before two consonants or more, or -1"""
+        if word.startswith(NOT_PREFIXED):
+            return -1
+
+        def is_consonant(at: int) -> bool:
+            return (at < len(word) and 'ა' <= word[at] <= 'ჺ'
+                    and word[at] not in self.vowels)
+
+        for preverb in PREVERBS:
+            if (word.startswith(preverb) and is_consonant(len(preverb))
+                    and is_consonant(len(preverb) + 1)):
+                return len(preverb)
+        return -1
+
     def get_syllables(self, word: str) -> List[str]:
         """
         Get syllables as a list
