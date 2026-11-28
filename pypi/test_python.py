@@ -261,6 +261,11 @@ def test_syllable_rules():
         ('ოთხშაბათი', 'ოთხ-შა-ბა-თი'),
         ('საზღაურისა', 'სა-ზღა-უ-რი-სა'),
     ])
+    # A pair no Georgian word opens with does not open a syllable
+    check_words([
+        ('მაცხოვარმა', 'მა-ცხო-ვარ-მა'),
+        ('ჯვარმა', 'ჯვარ-მა'),
+    ])
     h = GeorgianHyphenator('-')
     assert h.hyphenate_text('ღმრთისაჲთა') == 'ღმრთი-საჲ-თა'
     assert h.is_georgian('ღმრთისაჲ')

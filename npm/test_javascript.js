@@ -104,6 +104,11 @@ expectWords('a harmonic cluster is one sound and never parts', [
   ['საზღაურისა', 'სა-ზღა-უ-რი-სა'],
 ]);
 
+expectWords('a pair no Georgian word opens with does not open a syllable', [
+  ['მაცხოვარმა', 'მა-ცხო-ვარ-მა'],
+  ['ჯვარმა', 'ჯვარ-მა'],
+]);
+
 test('Old Georgian letters stay inside their word in running text', () => {
   const h = new GeorgianHyphenatorESM('-');
   assert.equal(h.hyphenateText('ღმრთისაჲთა'), 'ღმრთი-საჲ-თა');

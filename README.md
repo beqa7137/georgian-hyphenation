@@ -42,7 +42,7 @@ Georgian Hyphenation is a comprehensive, linguistically accurate library for aut
 ### Core Algorithm
 
 - ✅ **Vowel-based syllable detection** with phonological distance analysis
-- ✅ **70+ harmonic consonant clusters** (ბრ, გრ, კრ, წვ, მთ, etc.)
+- ✅ **60 harmonic consonant clusters** (ბრ, გრ, კრ, წვ, მთ, etc.)
 - ✅ **Gemination handling** (double consonant splitting)
 - ✅ **Anti-orphan protection** (minimum 2 characters per syllable)
 - ✅ **Hiatus detection** (V-V splitting: გა-ა-ნა-ლი-ზა)
@@ -718,14 +718,14 @@ The algorithm applies Georgian phonological principles:
 | **V-XY-V** | Keep harmonic clusters | ასტრონომია | ას-ტრო-ნო-მი-ა |
 | **Compound** | Preserve existing hyphens | მაგ-რამ | მაგ-რამ |
 
-### Harmonic Clusters (70+ supported)
+### Harmonic Clusters (60 supported)
 ```
 ბლ ბრ ბღ ბზ    |  გდ გლ გმ გნ გვ გზ გრ    |  დრ
-თლ თრ თღ        |  კლ კმ კნ კრ კვ            |  მტ
-პლ პრ            |  ჟღ                        |  რგ რლ რმ
-სწ სხ            |  ტკ ტპ ტრ                |  ფლ ფრ ფქ ფშ
-ქლ ქნ ქვ ქრ        |  ღლ ღრ                    |  ყლ ყრ
-შთ შპ            |  ჩქ ჩრ                    |  ცლ ცნ ცრ ცვ
+თლ თრ           |  კლ კმ კნ კრ კვ            |  მტ
+პლ პრ            |  ჟღ                        |  რგ
+სწ სხ            |  ტკ ტრ                   |  ფლ ფრ ფქ ფშ
+ქლ ქნ ქვ ქრ        |  ღრ                       |  ყლ ყრ
+შთ               |  ჩქ ჩრ                    |  ცნ ცრ ცვ
 ძგ ძვ ძღ        |  წლ წრ წნ წკ                |  ჭკ ჭრ ჭყ
 ხლ ხმ ხნ ხვ        |  ჯგ
 ```
