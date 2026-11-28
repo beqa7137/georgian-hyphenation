@@ -8,6 +8,19 @@
 
 'use strict';
 
+/**
+ * Harmonic clusters: a stop and the velar or uvular of its series, voiced,
+ * aspirated or ejective, and the voiced fricatives ზღ, ჟღ. Each is said as
+ * one sound, so a break never falls inside one.
+ */
+const HARMONIC_PAIRS = new Set([
+  'ბღ', 'დღ', 'ძღ', 'ჯღ',
+  'ფხ', 'თხ', 'ცხ', 'ჩხ',
+  'პყ', 'ტყ', 'წყ', 'ჭყ',
+  'ზღ', 'ჟღ'
+]);
+const SONORANTS = 'ვრლმნ';
+
 class GeorgianHyphenator {
   constructor(hyphenChar = '\u00AD', options = {}) {
     this.hyphenChar = hyphenChar;
@@ -170,6 +183,14 @@ class GeorgianHyphenator {
           }
           candidatePos = (breakIndex !== -1) ? v1 + 1 + breakIndex : v1 + 2;
         }
+      }
+
+      // A harmonic cluster opens the next syllable whole (მა-ცხო-ვა-რი),
+      // with a sonorant after it too (სი-ტყვა); before any other consonant
+      // it closes this one (ოთხ-შა-ბა-თი)
+      if (distance >= 2 && HARMONIC_PAIRS.has(word.slice(candidatePos - 1, candidatePos + 1))) {
+        const opens = candidatePos + 1 === v2 || SONORANTS.includes(word[candidatePos + 1]);
+        candidatePos += opens ? -1 : 1;
       }
 
       // Anti-orphan protection; never break adjacent to an existing

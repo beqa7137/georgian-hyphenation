@@ -95,6 +95,15 @@ expectWords('the w Old Georgian writes as უ keeps with its vowel', [
   ['თაყუანის', 'თა-ყუა-ნის'],
 ]);
 
+expectWords('a harmonic cluster is one sound and never parts', [
+  ['მაცხოვარი', 'მა-ცხო-ვა-რი'],
+  ['სიტყვები', 'სი-ტყვე-ბი'],
+  ['სიტყუაჲ', 'სი-ტყუაჲ'],
+  ['ცეცხლისა', 'ცე-ცხლი-სა'],
+  ['ოთხშაბათი', 'ოთხ-შა-ბა-თი'],
+  ['საზღაურისა', 'სა-ზღა-უ-რი-სა'],
+]);
+
 test('Old Georgian letters stay inside their word in running text', () => {
   const h = new GeorgianHyphenatorESM('-');
   assert.equal(h.hyphenateText('ღმრთისაჲთა'), 'ღმრთი-საჲ-თა');

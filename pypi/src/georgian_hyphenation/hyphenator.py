@@ -25,6 +25,18 @@ from typing import List, Dict, Set, Optional
 logger = logging.getLogger(__name__)
 
 
+# Harmonic clusters: a stop and the velar or uvular of its series, voiced,
+# aspirated or ejective, and the voiced fricatives ზღ, ჟღ. Each is said as
+# one sound, so a break never falls inside one.
+HARMONIC_PAIRS = frozenset({
+    'ბღ', 'დღ', 'ძღ', 'ჯღ',
+    'ფხ', 'თხ', 'ცხ', 'ჩხ',
+    'პყ', 'ტყ', 'წყ', 'ჭყ',
+    'ზღ', 'ჟღ',
+})
+SONORANTS = 'ვრლმნ'
+
+
 class GeorgianHyphenator:
     """
     Georgian language hyphenation with hybrid engine
@@ -242,6 +254,15 @@ class GeorgianHyphenator:
                         # Default: split after first consonant
                         candidate_pos = v1 + 2
             
+            # A harmonic cluster opens the next syllable whole (მა-ცხო-ვა-რი),
+            # with a sonorant after it too (სი-ტყვა); before any other
+            # consonant it closes this one (ოთხ-შა-ბა-თი)
+            if (distance >= 2
+                    and word[candidate_pos - 1:candidate_pos + 1] in HARMONIC_PAIRS):
+                opens = (candidate_pos + 1 == v2
+                         or word[candidate_pos + 1] in SONORANTS)
+                candidate_pos += -1 if opens else 1
+
             # Anti-orphan protection: ensure minimum chars on each side.
             # Never break adjacent to an existing compound-word hyphen
             # (it already acts as a break point).
