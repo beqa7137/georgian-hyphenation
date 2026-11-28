@@ -137,6 +137,14 @@ class GeorgianHyphenator {
 
       let candidatePos = -1;
 
+      // Old Georgian writes the w of ქუე, ჩუენ, თუალ as უ after a consonant:
+      // it opens the syllable with the vowel after it, so the two never part
+      // (ქუე-ყა-ნა). Where უ is a vowel of its own (ალილუია) no break is lost
+      // that would be wrong, only one that could have been made.
+      if (distance === 0 && word[v1] === 'უ' && v1 > 0 && !this.vowels.includes(word[v1 - 1])) {
+        continue;
+      }
+
       if (distance === 0 || distance === 1) {
         candidatePos = v1 + 1;
       } else {

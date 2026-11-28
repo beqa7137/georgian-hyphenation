@@ -198,6 +198,15 @@ class GeorgianHyphenator:
             between_substring = word[v1 + 1:v2]
             
             candidate_pos = -1
+
+            # Old Georgian writes the w of ქუე, ჩუენ, თუალ as უ after a
+            # consonant: it opens the syllable with the vowel after it, so the
+            # two never part (ქუე-ყა-ნა). Where უ is a vowel of its own
+            # (ალილუია) no break is lost that would be wrong, only one that
+            # could have been made.
+            if (distance == 0 and word[v1] == 'უ' and v1 > 0
+                    and word[v1 - 1] not in self.vowels):
+                continue
             
             if distance == 0:
                 # V-V: Split between vowels

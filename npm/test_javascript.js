@@ -89,6 +89,12 @@ expectWords('Old Georgian letters belong to the word; ჱ and ჳ are vowels', [
   ['ისრაჱლისა', 'ის-რა-ჱ-ლი-სა'],
 ]);
 
+expectWords('the w Old Georgian writes as უ keeps with its vowel', [
+  ['ჩუენთა', 'ჩუენ-თა'],
+  ['ქუეყანასა', 'ქუე-ყა-ნა-სა'],
+  ['თაყუანის', 'თა-ყუა-ნის'],
+]);
+
 test('Old Georgian letters stay inside their word in running text', () => {
   const h = new GeorgianHyphenatorESM('-');
   assert.equal(h.hyphenateText('ღმრთისაჲთა'), 'ღმრთი-საჲ-თა');

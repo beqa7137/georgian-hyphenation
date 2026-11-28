@@ -246,6 +246,12 @@ def test_syllable_rules():
     check_words([
         ('ისრაჱლისა', 'ის-რა-ჱ-ლი-სა'),
     ])
+    # The w Old Georgian writes as უ keeps with its vowel
+    check_words([
+        ('ჩუენთა', 'ჩუენ-თა'),
+        ('ქუეყანასა', 'ქუე-ყა-ნა-სა'),
+        ('თაყუანის', 'თა-ყუა-ნის'),
+    ])
     h = GeorgianHyphenator('-')
     assert h.hyphenate_text('ღმრთისაჲთა') == 'ღმრთი-საჲ-თა'
     assert h.is_georgian('ღმრთისაჲ')
