@@ -283,6 +283,14 @@ def test_syllable_rules():
         ('შემდეგ', 'შემ-დეგ'),
         ('შენდამი', 'შენ-და-მი'),
     ])
+    # A case ending or postposition after a consonant parts from its stem
+    check_words([
+        ('სახლში', 'სახლ-ში'),
+        ('მადლთა', 'მადლ-თა'),
+        ('მისთვისაც', 'მის-თვი-საც'),
+        ('მისგან', 'მის-გან'),
+        ('ბინდბუნდში', 'ბინ-დბუნდ-ში'),
+    ])
     h = GeorgianHyphenator('-')
     assert h.hyphenate_text('ღმრთისაჲთა') == 'ღმრთი-საჲ-თა'
     assert h.is_georgian('ღმრთისაჲ')

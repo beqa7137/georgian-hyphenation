@@ -124,6 +124,14 @@ expectWords('a prefix ending in a consonant, and the pronoun შენ, are not 
   ['შენდამი', 'შენ-და-მი'],
 ]);
 
+expectWords('a case ending or postposition after a consonant parts from its stem', [
+  ['სახლში', 'სახლ-ში'],
+  ['მადლთა', 'მადლ-თა'],
+  ['მისთვისაც', 'მის-თვი-საც'],
+  ['მისგან', 'მის-გან'],
+  ['ბინდბუნდში', 'ბინ-დბუნდ-ში'],
+]);
+
 test('Old Georgian letters stay inside their word in running text', () => {
   const h = new GeorgianHyphenatorESM('-');
   assert.equal(h.hyphenateText('ღმრთისაჲთა'), 'ღმრთი-საჲ-თა');

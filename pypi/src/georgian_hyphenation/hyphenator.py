@@ -41,6 +41,8 @@ PREVERBS = (
     'გარდა', 'გადმო', 'წარმო', 'გამო', 'შემო', 'წამო', 'ჩამო', 'აღმო', 'გადა',
     'ამო', 'შთა', 'გა', 'და', 'შე', 'მო', 'მი', 'წა', 'ჩა',
 )
+# Case endings and postpositions, with the particles that may follow them
+ENDING = re.compile(r'([ა-ჺ])(ში|თანა|თან|თვის|თჳს|მდე|ზედა|ზე|გან|დან|თა)(ჲ|ც|ცა|აც|ო)?$')
 # Prefixes ending in a consonant, and the pronoun შენ, that would read as
 # გა-, წა-, შე-
 NOT_PREFIXED = ('გან', 'გარ', 'წარ', 'შემ', 'შენ')
@@ -284,6 +286,23 @@ class GeorgianHyphenator:
                     and word[candidate_pos - 1] != '-'):
                 insert_points.append(candidate_pos)
         
+        # A case ending or postposition after a consonant parts from its
+        # stem (სახლ-ში, მადლ-თა, მის-თვის): its break replaces any the rules
+        # gave the consonants it begins among
+        ending = ENDING.search(word)
+        if ending and ending.group(1) not in self.vowels:
+            join = ending.start() + 1
+            if (join >= self.left_min and len(word) - join >= self.right_min
+                    and word[join - 1] != '-'):
+                start = join
+                end = join
+                while start > 0 and word[start - 1] not in self.vowels:
+                    start -= 1
+                while end < len(word) and word[end] not in self.vowels:
+                    end += 1
+                insert_points = sorted(
+                    [p for p in insert_points if p < start or p > end] + [join])
+
         # Insert hyphens (from right to left to maintain positions)
         result = list(word)
         for pos in reversed(insert_points):

@@ -29,6 +29,9 @@ const PREVERBS = [
   'გარდა', 'გადმო', 'წარმო', 'გამო', 'შემო', 'წამო', 'ჩამო', 'აღმო', 'გადა', 'ამო', 'შთა',
   'გა', 'და', 'შე', 'მო', 'მი', 'წა', 'ჩა'
 ];
+/** Case endings and postpositions, with the particles that may follow them */
+const ENDING = /([ა-ჺ])(ში|თანა|თან|თვის|თჳს|მდე|ზედა|ზე|გან|დან|თა)(ჲ|ც|ცა|აც|ო)?$/;
+
 /** Prefixes ending in a consonant, and the pronoun შენ, that would read as გა-, წა-, შე- */
 const NOT_PREFIXED = ['გან', 'გარ', 'წარ', 'შემ', 'შენ'];
 
@@ -212,6 +215,24 @@ class GeorgianHyphenator {
       if (candidatePos >= this.leftMin && (word.length - candidatePos) >= this.rightMin &&
           word[candidatePos] !== '-' && word[candidatePos - 1] !== '-') {
         insertPoints.push(candidatePos);
+      }
+    }
+
+    // A case ending or postposition after a consonant parts from its stem
+    // (სახლ-ში, მადლ-თა, მის-თვის): its break replaces any the rules gave
+    // the consonants it begins among
+    const ending = word.match(ENDING);
+    if (ending && !this.vowels.includes(ending[1])) {
+      const join = ending.index + 1;
+      if (join >= this.leftMin && word.length - join >= this.rightMin && word[join - 1] !== '-') {
+        let start = join;
+        let end = join;
+        while (start > 0 && !this.vowels.includes(word[start - 1])) start--;
+        while (end < word.length && !this.vowels.includes(word[end])) end++;
+        const kept = insertPoints.filter(point => point < start || point > end);
+        insertPoints.length = 0;
+        insertPoints.push(...kept, join);
+        insertPoints.sort((a, b) => a - b);
       }
     }
 
