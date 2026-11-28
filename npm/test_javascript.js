@@ -122,6 +122,8 @@ expectWords('a prefix ending in a consonant, and the pronoun შენ, are not 
   ['გარდაიცვალა', 'გარ-და-ი-ცვა-ლა'],
   ['შემდეგ', 'შემ-დეგ'],
   ['შენდამი', 'შენ-და-მი'],
+  ['მისსა', 'მის-სა'],
+  ['მისნი', 'მის-ნი'],
 ]);
 
 expectWords('a case ending or postposition after a consonant parts from its stem', [

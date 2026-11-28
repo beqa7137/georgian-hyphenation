@@ -32,8 +32,8 @@ const PREVERBS = [
 /** Case endings and postpositions, with the particles that may follow them */
 const ENDING = /([ა-ჺ])(ში|თანა|თან|თვის|თჳს|მდე|ზედა|ზე|გან|დან|თა)(ჲ|ც|ცა|აც|ო)?$/;
 
-/** Prefixes ending in a consonant, and the pronoun შენ, that would read as გა-, წა-, შე- */
-const NOT_PREFIXED = ['გან', 'გარ', 'წარ', 'შემ', 'შენ'];
+/** Prefixes ending in a consonant, and the pronouns მის, შენ, that would read as გა-, წა-, მი-, შე- */
+const NOT_PREFIXED = ['გან', 'გარ', 'წარ', 'შემ', 'შენ', 'მის'];
 
 class GeorgianHyphenator {
   constructor(hyphenChar = '\u00AD', options = {}) {

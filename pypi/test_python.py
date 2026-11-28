@@ -282,6 +282,8 @@ def test_syllable_rules():
         ('გარდაიცვალა', 'გარ-და-ი-ცვა-ლა'),
         ('შემდეგ', 'შემ-დეგ'),
         ('შენდამი', 'შენ-და-მი'),
+        ('მისსა', 'მის-სა'),
+        ('მისნი', 'მის-ნი'),
     ])
     # A case ending or postposition after a consonant parts from its stem
     check_words([
