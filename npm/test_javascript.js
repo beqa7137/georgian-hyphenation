@@ -73,6 +73,28 @@ test('ESM: custom hyphen char with regex special meaning', () => {
   assert.equal(h.unhyphenate(word), 'საქართველო');
 });
 
+console.log('Syllable rules:');
+
+/** Each word as both builds hyphenate it, with '-' as the hyphen */
+function expectWords(name, cases) {
+  test(name, () => {
+    for (const Build of [GeorgianHyphenatorESM, GeorgianHyphenatorCJS]) {
+      const h = new Build('-');
+      for (const [word, expected] of cases) assert.equal(h.hyphenate(word), expected, word);
+    }
+  });
+}
+
+expectWords('Old Georgian letters belong to the word; ჱ and ჳ are vowels', [
+  ['ისრაჱლისა', 'ის-რა-ჱ-ლი-სა'],
+]);
+
+test('Old Georgian letters stay inside their word in running text', () => {
+  const h = new GeorgianHyphenatorESM('-');
+  assert.equal(h.hyphenateText('ღმრთისაჲთა'), 'ღმრთი-საჲ-თა');
+  assert.ok(h.isGeorgian('ღმრთისაჲ'));
+});
+
 console.log('CJS build:');
 
 test('CJS: require() returns the class', () => {

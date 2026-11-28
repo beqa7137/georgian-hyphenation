@@ -48,7 +48,7 @@ class GeorgianHyphenator:
             hyphen_char: Character to use for hyphenation (default: soft hyphen U+00AD)
         """
         self.hyphen_char = hyphen_char
-        self.vowels = 'აეიოუ'
+        self.vowels = 'აეიოუჱჳ'
         self.left_min = 2
         self.right_min = 2
         
@@ -151,7 +151,7 @@ class GeorgianHyphenator:
 
         # Split into leading punctuation / core word / trailing punctuation
         # so dictionary hits keep the surrounding characters intact
-        match = re.match(r'^([^ა-ჰ]*)(.*?)([^ა-ჰ]*)$', sanitized_word, re.DOTALL)
+        match = re.match(r'^([^ა-ჺ]*)(.*?)([^ა-ჺ]*)$', sanitized_word, re.DOTALL)
         lead, core, trail = match.group(1), match.group(2), match.group(3)
 
         # Check dictionary first (core word only, punctuation re-attached)
@@ -287,12 +287,12 @@ class GeorgianHyphenator:
         
         # Split text into Georgian words and other characters
         # Pattern captures Georgian letter sequences
-        parts = re.split(r'([ა-ჰ]+)', sanitized_text)
+        parts = re.split(r'([ა-ჺ]+)', sanitized_text)
         
         result = []
         for part in parts:
             # Only hyphenate Georgian words with 4+ characters
-            if len(part) >= 4 and re.search(r'[ა-ჰ]', part):
+            if len(part) >= 4 and re.search(r'[ა-ჺ]', part):
                 result.append(self.hyphenate(part))
             else:
                 result.append(part)
@@ -352,7 +352,7 @@ class GeorgianHyphenator:
         """
         if not text:
             return False
-        return bool(re.match(r'^[ა-ჰ]+$', text))
+        return bool(re.match(r'^[ა-ჺ]+$', text))
     
     def can_hyphenate(self, word: str) -> bool:
         """

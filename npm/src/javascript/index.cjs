@@ -12,7 +12,7 @@ class GeorgianHyphenator {
   constructor(hyphenChar = '\u00AD', options = {}) {
     this.hyphenChar = hyphenChar;
     this.debug = !!options.debug;
-    this.vowels = 'აეიოუ';
+    this.vowels = 'აეიოუჱჳ';
     this.leftMin = 2;
     this.rightMin = 2;
 
@@ -101,7 +101,7 @@ class GeorgianHyphenator {
     if (!sanitizedWord) return '';
 
     // Split into leading punctuation / core word / trailing punctuation
-    const match = sanitizedWord.match(/^([^ა-ჰ]*)([\s\S]*?)([^ა-ჰ]*)$/);
+    const match = sanitizedWord.match(/^([^ა-ჺ]*)([\s\S]*?)([^ა-ჺ]*)$/);
     const lead = match[1];
     const core = match[2];
     const trail = match[3];
@@ -192,10 +192,10 @@ class GeorgianHyphenator {
   hyphenateText(text) {
     if (!text) return '';
     const sanitizedText = this._stripHyphens(text);
-    const parts = sanitizedText.split(/([ა-ჰ]+)/);
+    const parts = sanitizedText.split(/([ა-ჺ]+)/);
 
     return parts.map(part => {
-      if (part.length >= 4 && /[ა-ჰ]/.test(part)) {
+      if (part.length >= 4 && /[ა-ჺ]/.test(part)) {
         return this.hyphenate(part);
       }
       return part;
@@ -245,7 +245,7 @@ class GeorgianHyphenator {
    */
   isGeorgian(text) {
     if (!text) return false;
-    return /^[ა-ჰ]+$/.test(text);
+    return /^[ა-ჺ]+$/.test(text);
   }
 
   /**

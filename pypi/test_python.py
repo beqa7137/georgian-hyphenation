@@ -229,6 +229,29 @@ def test_regressions():
         print('ok - npm and pypi dictionary copies are in sync')
 
 
+def check_words(cases):
+    """Assert each word hyphenates as expected, with '-' as the hyphen"""
+    h = GeorgianHyphenator('-')
+    for word, expected in cases:
+        got = h.hyphenate(word)
+        assert got == expected, f'{word}: expected {expected}, got {got}'
+        print(f'ok - {word} -> {got}')
+
+
+def test_syllable_rules():
+    """Syllable rules (assertions)"""
+    print_section('11. SYLLABLE RULES (assertions)')
+
+    # Old Georgian letters belong to the word; ჱ and ჳ are vowels
+    check_words([
+        ('ისრაჱლისა', 'ის-რა-ჱ-ლი-სა'),
+    ])
+    h = GeorgianHyphenator('-')
+    assert h.hyphenate_text('ღმრთისაჲთა') == 'ღმრთი-საჲ-თა'
+    assert h.is_georgian('ღმრთისაჲ')
+    print('ok - Old Georgian letters stay inside their word')
+
+
 def main():
     """Run all tests"""
     print('\n' + '🧪 Georgian Hyphenation Library - Python Test'.center(70))
@@ -245,6 +268,7 @@ def main():
         test_method_chaining()
         test_with_dictionary()
         test_regressions()
+        test_syllable_rules()
 
         print('\n' + '='*70)
         print('✅ All tests completed successfully!'.center(70))
