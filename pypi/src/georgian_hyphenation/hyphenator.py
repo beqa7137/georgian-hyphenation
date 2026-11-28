@@ -319,8 +319,8 @@ class GeorgianHyphenator:
             return (at < len(word) and 'ა' <= word[at] <= 'ჺ'
                     and word[at] not in self.vowels)
 
-        # The longest prefix a word begins with is its prefix: გადმო-ხედა has
-        # none to break at, not the გა- inside it
+        # Only the longest prefix a word begins with counts: გადმოხედა never
+        # breaks after the გა- inside it
         preverb = next((p for p in PREVERBS if word.startswith(p)), None)
         if preverb and is_consonant(len(preverb)) and is_consonant(len(preverb) + 1):
             return len(preverb)
